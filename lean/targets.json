@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "89a42e654946dcadbb082e9613719c50f5f2c7b7299eb0bedcfa1a2a64e71d44",
-      "source": {
-        "revision": "28d702c3e7ce88c95b23f3dda4d9999bf7a0c37e",
-        "path": "README.md",
-        "sha256": "327ca290603105aef53c9561986c3080991784e131f37ad73c715df68883e866",
-        "authors": [
-          "Huiling Wu",
-          "Senyue Lou"
-        ],
-        "locator": "Journal version, page 13, Section 9, Open Problems and Future Research, Question 6, first sentence. Definition 1 is on page 2, Section 2.2.",
-        "prior_credit": "Huiling Wu and Senyue Lou posed this existence question and defined permutation-invariant Niven numbers in the same article."
-      },
       "reading": {
         "en": {
           "statement": "Are there any non-repdigit prime PINNs?",
@@ -36,7 +23,44 @@
           "title": "排列不变尼文数中的非同数字素数",
           "value": "形式化把素性条件落实到原整数，并覆盖所有十进制位数以及按原文约定处理前导零的所有数位排列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "原数 10 的位表为 [0, 1]。重排成 [1, 0] 表示 01，数值为 1，数位和仍为 1。单数位和 111 之类的同数字表示均不能满足不同数位见证。",
+        "correspondence": {
+          "conclusion": "存在一个同时满足上述 PINN 条件、素性、非同数字条件的整数。Lean 目标采用这项存在命题。",
+          "correspondence": "十进制位表以低位在前存放，末项为最高位。列表的 Perm 允许所有重排并保留重数和数位和。去掉重排后的前导零等于删去表末尾的零，保留数值和数位和。",
+          "definitions": "第 2 页表 1 与定义 1 固定标准十进制数位和允许去前导零的 PINN。第 4 页的重复数位例子说明 repdigit 的含义。第 12 页 §8.3 明列数位和整除每一个排列。",
+          "hypotheses": "候选是正整数的标准十进制表示。其每个排列按十进制解释，须被原数位和整除。素性和存在两个不同数字均针对候选本身。",
+          "reviewer": "site-review-O9qqNAQ46dPwQiBotX-Lqbbb3rMLBNWmm8JyLr0iLs8",
+          "scope": "ABA6 对应问题 6 第一句。紧随其后的回文 PINN 子问按 206F 单独处理。题面涵盖全部位数。",
+          "source_statement": "Wu 与 Lou 期刊版第 13 页第 9 节问题 6 第一句逐字询问 “Are there any non-repdigit prime PINNs?”"
+        },
+        "dependencies": "静态对应依据 Mathlib 的 Nat.ofDigits 低位优先约定、List.Perm 保留重数与数位和、List.sum、Nat 的整除和素性，以及冻结文件中的 DecimalPINN。",
+        "domains": "原数位表非空，数位为 0 至 9，最高位非零。整数由 Nat.ofDigits 按基数 10 解释。重排的范围是原数位多重集的全部列表排列。",
+        "evidence": {
+          "audit_sha256": "92331764ee1a0a58b191fd75375e7294299a94c172cbea270441e3999f56c90f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e60ef5a6f009d8397c009688a79eaf29c577a13dbc757f19fa53ed9bf3ab9157"
+        },
+        "nonvacuity": "10 满足标准表示、任意排列整除和非同数字条件。原排列也在全称量词范围内。单数位 2 验证了素性与 PINN 条件可以同时成立，但不同数位条件仍须另行满足。",
+        "preparer": "site-publication-28d702c3e7ce88c95b23f3dda4d9999bf7a0c37e",
+        "reviewer": "site-review-O9qqNAQ46dPwQiBotX-Lqbbb3rMLBNWmm8JyLr0iLs8",
+        "source_sha256": "327ca290603105aef53c9561986c3080991784e131f37ad73c715df68883e866",
+        "target_digest": "89a42e654946dcadbb082e9613719c50f5f2c7b7299eb0bedcfa1a2a64e71d44"
+      },
+      "source": {
+        "authors": [
+          "Huiling Wu",
+          "Senyue Lou"
+        ],
+        "locator": "Journal version, page 13, Section 9, Open Problems and Future Research, Question 6, first sentence. Definition 1 is on page 2, Section 2.2.",
+        "path": "README.md",
+        "prior_credit": "Huiling Wu and Senyue Lou posed this existence question and defined permutation-invariant Niven numbers in the same article.",
+        "revision": "28d702c3e7ce88c95b23f3dda4d9999bf7a0c37e",
+        "sha256": "327ca290603105aef53c9561986c3080991784e131f37ad73c715df68883e866"
+      },
+      "state": "ready",
+      "target_digest": "89a42e654946dcadbb082e9613719c50f5f2c7b7299eb0bedcfa1a2a64e71d44"
     }
   }
 }
