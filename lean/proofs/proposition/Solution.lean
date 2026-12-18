@@ -69,4 +69,13 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
         ⟨Nat.ofDigits 10 (tens :: rest), value_eq⟩
       have two_dvd_value : 2 ∣ Nat.ofDigits 10 (units :: tens :: rest) :=
         (show (2 : Nat) ∣ 10 by decide).trans ten_dvd_value
-      rcases (Nat.dvd_prime prime).mp two_dvd_value with one | equal <;> omega
+      have value_ge_ten : 10 ≤ Nat.ofDigits 10 (units :: tens :: rest) := by
+        calc
+          10 = 10 * 1 := by decide
+          _ ≤ 10 * Nat.ofDigits 10 (tens :: rest) :=
+            Nat.mul_le_mul_left 10 (Nat.succ_le_of_lt tail_value_pos)
+          _ = Nat.ofDigits 10 (units :: tens :: rest) := value_eq.symm
+      rcases (Nat.dvd_prime prime).mp two_dvd_value with one | equal
+      · exact (show (2 : Nat) ≠ 1 by decide) one
+      · rw [← equal] at value_ge_ten
+        exact (show ¬ (10 : Nat) ≤ 2 by decide) value_ge_ten
