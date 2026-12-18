@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "没有位数上限。单数位会在非同数字条件处排除。",
+      "clause": "existence",
+      "conclusion": "Lean 声明的 Prop 是回答“是”时成立的存在命题。",
+      "definitions": "DecimalPINN 封装正整数的标准十进制表示和 PINN 条件。",
+      "dependencies": "DecimalPINN、Nat.ofDigits、Nat.Prime。",
+      "hypotheses": "见证同时满足标准表示、排列整除、素性、非同数字。",
+      "nonvacuity": "10 验证 PINN 与非同数字条件可以兼容。证实完整存在命题还须提供素性见证。",
+      "quantifiers": "题目问是否存在一个整数。类型 DecimalPINN 的一个见证与 Nat.Prime 和不同数位的合取承接该存在量词。",
+      "scope_and_credit": "Wu 与 Lou，期刊版第 13 页第 9 节问题 6 第一句。回文子问对应 206F。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除空表、全零表、数字 10 和原表示的前导零。允许个位或中间为零。",
+      "clause": "standard-decimal",
+      "conclusion": "每个可用的原位表对应一个正整数的标准十进制位序，并覆盖每个正整数的标准十进制位序。",
+      "definitions": "低位优先。digits.getLast 取得最高位。",
+      "dependencies": "List Nat、List.getLast、Nat.ofDigits 10。",
+      "hypotheses": "digits 非空，最高位非零，各元素为小于 10 的自然数。",
+      "nonvacuity": "[0, 1] 按个位在前表示十。末位 1 非零，两个数位分别为零和一，都在十进制数位范围内。",
+      "quantifiers": "约束每一个原数位，见证的非空有限位表长度没有上界。",
+      "scope_and_credit": "第 2 页表 1 对十进制数字和最高位的约定及定义 1 对正整数的要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "[0, 1] 重排为 [1, 0] 后解释为 01，值为 1，数位和为 1。",
+      "clause": "leading-zeros",
+      "conclusion": "删去重排的前导零保留数值和数位和，得到的正整数须为尼文数。",
+      "definitions": "Nat.ofDigits 把低位在前的位表解释为十进制数。去前导零是在该表尾部删零。",
+      "dependencies": "List.Perm 和 Nat.ofDigits 10 的位值。",
+      "hypotheses": "原位表至少有一个非零数位，排列保留这个数位。",
+      "nonvacuity": "所有排列均保留至少一个非零数位。因此每个排列都表示正整数。",
+      "quantifiers": "任意 e.Perm digits 均进入整除条件，包括最高位为零的重排。",
+      "scope_and_credit": "第 2 页定义 1 与表 1 的去前导零约定。第 10 页定理 1 举例使用了零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "112 的数位和为 4，原数可整除，但排列 121 不可整除，故此条件会排除 112。",
+      "clause": "all-permutations",
+      "conclusion": "固定的正数位和整除每个排列所代表的数值。",
+      "definitions": "digits.sum 等于每个排列的数位和。Nat 整除对应每个重排值除以此和余数为零。",
+      "dependencies": "List.Perm、List.sum、Nat.ofDigits 10、Nat 的整除。",
+      "hypotheses": "数位和为正，重排保留全部数位及重复次数。",
+      "nonvacuity": "恒等排列必在量化范围内。10 的两个排列均通过。",
+      "quantifiers": "全称量化列表 e。List.Perm 精确限定原数位多重集的所有排列，包括恒等排列。",
+      "scope_and_credit": "第 2 页定义 1 和第 12 页 §8.3 的充要条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "10 是非同数字 PINN，素性条件排除它。",
+      "clause": "original-prime",
+      "conclusion": "原整数须为素数。各重排只需保留尼文性质。",
+      "definitions": "Nat.Prime 用于 Nat.ofDigits 10 d.digits，取原位表的值。",
+      "dependencies": "Nat.ofDigits 10 将标准十进制数位还原为原正整数。Nat.Prime 作用于该原整数，重排只出现在整除条件中。",
+      "hypotheses": "同一个 d 满足 DecimalPINN 且另有不同数位见证。",
+      "nonvacuity": "2 的标准表示满足素性和 PINN 条件。",
+      "quantifiers": "在同一个存在见证 d 上判断一次素性。",
+      "scope_and_credit": "第 13 页问题 6 第一句修饰被寻找的 PINN。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单数位及 111 均无两个不同值。10 的 0 与 1 可作为见证，含重复数位的 1200 仍有不同值。",
+      "clause": "non-repdigit",
+      "conclusion": "Lean 中两枚出现过的不同数值正好给出非同数字条件。",
+      "definitions": "非同数字等价于标准表示中出现至少两个不同数值。",
+      "dependencies": "List 的隶属关系与自然数不等。",
+      "hypotheses": "候选使用标准原位表。",
+      "nonvacuity": "10 和 120 均给出不同数位见证，而且满足 PINN 条件。",
+      "quantifiers": "存在 a、b，均属于同一原位表，且 a ≠ b。",
+      "scope_and_credit": "第 2 页表 1、第 4 页重复同一数字的例子，以及第 13 页问题 6 第一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许原表示中数字 0 出现，单数位被非同数字条件排除。",
+      "clause": "chinese-statement",
+      "conclusion": "中文问的是与英文及冻结 Lean 相同的存在命题。",
+      "definitions": "“排列不变尼文数”“素数”“各位数字不全相同”分别对应 DecimalPINN、Nat.Prime 和不同数位见证。",
+      "dependencies": "冻结 README 中文题面和假设、冻结 Lean 声明。",
+      "hypotheses": "沿用同一正整数标准十进制表示，并允许重排后去前导零。",
+      "nonvacuity": "10 和 2 分别说明非同数字 PINN 和素数 PINN 两种边界。",
+      "quantifiers": "“是否存在”对应存在 d。中文假设的“按任意方式重排”对应 DecimalPINN 内部的全称量词。",
+      "scope_and_credit": "第 13 页第一句的中文翻译。中文来源说明和存储同样定位第一句。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e60ef5a6f009d8397c009688a79eaf29c577a13dbc757f19fa53ed9bf3ab9157",
+  "repository": "lean4human/L4H-20261218-152424-ABA6-NonRepdigitPrimePermutationInvariantNivenNumbers",
+  "reviewer_operation": "site-review-O9qqNAQ46dPwQiBotX-Lqbbb3rMLBNWmm8JyLr0iLs8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 13 页第 9 节问题 6 第一问与冻结英文逐字一致，中文保留存在性、PINN、原整数素性和非同数字四项含义。第 2 页表 1 和定义 1、第 4 页同数字例子、第 12 页 §8.3 分别补足表示、术语和整除关系。第 10 页定理 1 及第 12 页 §8.5 提供背景。第 13 页的第二句为回文子问，沿 206F。该论文将第一问列为开放问题，存储的首条引文以 open-as-of 记录其时间范围，第二条定位定义。 冻结 README、登记作者和引文所列作者一致。获准读取的原文页未列署名和发布日期。",
+  "source_digest": "327ca290603105aef53c9561986c3080991784e131f37ad73c715df68883e866",
+  "target_id": "proposition"
+}
