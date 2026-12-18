@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-152424-ABA6-NonRepdigitPrimePermutationInvariantNivenNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "89a42e654946dcadbb082e9613719c50f5f2c7b7299eb0bedcfa1a2a64e71d44",
+      "source": {
+        "revision": "acbdf7e1ec7ff04cc8763959c2b63aab01904aed",
+        "path": "README.md",
+        "sha256": "86ce82bd8f02ac06dacbd549103a7487b748bc6478228e9f96dfff8c7b87f6f1",
+        "authors": [
+          "Huiling Wu",
+          "Senyue Lou"
+        ],
+        "locator": "Journal version, page 13, Section 9, Open Problems and Future Research, Question 6, first sentence. Definition 1 is on page 2, Section 2.2.",
+        "prior_credit": "Huiling Wu and Senyue Lou posed this existence question and defined permutation-invariant Niven numbers in the same article."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there any non-repdigit prime PINNs?",
+          "title": "Non-Repdigit Primes Among Permutation-Invariant Niven Numbers",
+          "value": "This formalization makes the primality test apply to the original integer and covers every decimal length and every digit permutation under the paper's leading-zero convention."
+        },
+        "zh": {
+          "statement": "是否存在同时为素数且各位数字不全相同的排列不变尼文数？",
+          "title": "排列不变尼文数中的非同数字素数",
+          "value": "形式化把素性条件落实到原整数，并覆盖所有十进制位数以及按原文约定处理前导零的所有数位排列。"
+        }
+      }
+    }
+  }
 }
